@@ -11,6 +11,11 @@ app.use(express.urlencoded({ extended: true }));
 // connect DB
 connectDB();
 
+app.use(cors({
+  origin: 'http://localhost:3000',  // Allow requests only from localhost:3000
+  credentials: true
+}));
+
 app.get('/', (req, res) => {
   res.status(200).json({message:"First App",
     status:"server runninr......"

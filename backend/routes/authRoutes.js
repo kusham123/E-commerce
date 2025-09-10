@@ -5,27 +5,33 @@ const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 const JWT_SECRET = process.env.JWT_SECRET;
 
+
 router.post("/register",async(req,res)=>{
+  console.log('ghjkhlkjljl.....')
+  console.log('req.body',req.body);
     const {username,role,password,address,email,contactNumber} = req.body;
-    try{
+    // try{
        if (!username || !email || !password) {
         return res.status(400).json({ message: "username, email and password are required" });
       }
       const existUser = await User.findOne({email:email});
+      
       if(existUser.email){
         return res.status(400).json({message:" user already register in system"});
       }
-       const hashed = await bcrypt.hash(password,10);
-       const user =await User.create({username,role,address,email,contactNumber,password:hashed});
+
+      //  const hashed = await bcrypt.hash(password,10);
+      //  console.log('hashed',hashed);
+       const user =await User.create({username,role,address,email,contactNumber,password:password},);
        res.status(200).json({message:"user registered",user:user})
-    }catch(error){
-      // res.status(400).json({message:"user registration failed",error:error});
-       res.status(400).json({
-      message: "User registration failed",
-      error: error.message,              // short reason
-      stack: process.env.NODE_ENV === "development" ? error.stack : undefined // full trace only in dev
-    });
-    }
+    // }catch(error){
+    //   // res.status(400).json({message:"user registration failed",error:error});
+    //    res.status(400).json({
+    //   message: "User registration failed",
+    //   error: error.message,              // short reason
+    //   stack: process.env.NODE_ENV === "development" ? error.stack : undefined // full trace only in dev
+    // });
+    // }
 });
 
 router.post("/login",async(req,res)=>{
